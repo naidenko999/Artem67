@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>С 8 Марта!</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    text-align:center;
+    background:linear-gradient(135deg,#ff9ecf,#ffd6ec);
+    color:#6b0043;
+}
+
+header{
+    padding:40px;
+    font-size:40px;
+    font-weight:bold;
+}
+
+section{
+    background:white;
+    margin:20px auto;
+    padding:20px;
+    width:80%;
+    max-width:700px;
+    border-radius:15px;
+}
+
+select{
+    padding:10px;
+    font-size:16px;
+    border-radius:8px;
+}
+
+button{
+    margin-top:20px;
+    padding:15px 30px;
+    font-size:18px;
+    border:none;
+    border-radius:10px;
+    background:#ff4da6;
+    color:white;
+    cursor:pointer;
+}
+
+.confetti{
+    position:fixed;
+    font-size:24px;
+    animation:fall 4s linear forwards;
+}
+
+@keyframes fall{
+0%{transform:translateY(-10vh);}
+100%{transform:translateY(110vh);}
+}
+</style>
+</head>
+
+<body>
+
+<header>🌷 С 8 Марта! 🌷</header>
+
+<section>
+<h2>Выберите, кого поздравить</h2>
+
+<select onchange="changeGreeting()" id="person">
+<option value="маму">Маму</option>
+<option value="бабушку">Бабушку</option>
+<option value="сестру">Сестру</option>
+</select>
+
+<p id="greeting">
+Дорогая мама! Поздравляю тебя с 8 Марта! 💖
+</p>
+
+</section>
+
+<section>
+<h2>Комплименты</h2>
+<p>
+✨ Ты самая добрая<br>
+✨ Самая красивая<br>
+✨ Самая заботливая
+</p>
+</section>
+
+<section>
+<h2>Пожелания</h2>
+<p>
+💐 Счастья<br>
+💐 Здоровья<br>
+💐 Радости каждый день
+</p>
+</section>
+
+<button onclick="startConfetti()">🎉 Конфетти</button>
+
+<script>
+
+function changeGreeting(){
+
+let person=document.getElementById("person").value
+let text=""
+
+if(person==="маму"){
+text="Дорогая мама! Поздравляю тебя с 8 Марта! 💖"
+}
+
+if(person==="бабушку"){
+text="Дорогая бабушка! Поздравляю тебя с 8 Марта! 🌸"
+}
+
+if(person==="сестру"){
+text="Дорогая сестра! Поздравляю тебя с 8 Марта! 🌷"
+}
+
+document.getElementById("greeting").innerText=text
+
+}
+
+function startConfetti(){
+
+const symbols=["💖","🌸","🌷","💐"]
+
+for(let i=0;i<50;i++){
+
+let conf=document.createElement("div")
+conf.className="confetti"
+conf.innerHTML=symbols[Math.floor(Math.random()*symbols.length)]
+
+conf.style.left=Math.random()*100+"vw"
+
+document.body.appendChild(conf)
+
+setTimeout(()=>conf.remove(),4000)
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
